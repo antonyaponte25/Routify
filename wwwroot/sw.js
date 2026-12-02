@@ -1,7 +1,7 @@
 /* Routify — Service Worker de la Web App del repartidor.
  * Guarda el "shell" de la aplicación para poder abrirla sin conexión. Los datos (ruta, entregas pendientes,
  * puntos GPS) se guardan en IndexedDB desde la propia página; las llamadas a /api y /hubs nunca se cachean aquí. */
-const VERSION = 'routify-v1';
+const VERSION = 'routify-v2';
 const CACHE_SHELL = VERSION + '-shell';
 const CACHE_TILES = VERSION + '-tiles';
 const PRECARGA = [

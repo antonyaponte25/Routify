@@ -335,57 +335,272 @@
   function abrirEntrega(paradaId) {
     var p = ruta.ruta.paradas.filter(function (x) { return x.id === paradaId; })[0];
     if (!p) return;
-    var estado = { foto: null, firma: false };
+    var estado = { foto: null, fotoUrl: null, firma: false };
+    var motivosRapidos = ['Cliente ausente', 'Dirección no ubicada', 'Local cerrado', 'Rechazó el pedido', 'Teléfono sin respuesta'];
     var hoja = document.createElement('div');
     hoja.className = 'm-hoja';
-    hoja.innerHTML = '<div><h2>' + esc(p.codigo) + ' · ' + esc(p.cliente) + '</h2>' +
-      '<p class="nota">' + esc(p.direccion) + '</p>' +
-      '<label>Resultado</label><div class="conmutador"><label><input type="radio" name="res" value="Entregada" checked> Entregada</label><label><input type="radio" name="res" value="Fallida"> No se pudo entregar</label></div>' +
-      '<div id="bloqueOk"><label>Fotografía de la entrega</label><input type="file" accept="image/*" capture="environment" id="inFoto"><img id="prevFoto" class="m-prev" alt="" hidden>' +
-      '<label>Firma del cliente (opcional si hay foto)</label><canvas id="cvFirma" class="m-firma" width="600" height="320"></canvas>' +
-      '<button type="button" class="btn btn-linea btn-peq" id="btnBorrarFirma" style="margin-top:.3rem">Borrar firma</button></div>' +
-      '<label>Observación <span id="obligatorio" class="suave"></span></label><textarea id="inObs" rows="2" maxlength="500"></textarea>' +
-      '<div id="errEntrega" class="error-campo" hidden></div>' +
-      '<div class="m-btns"><button class="btn btn-linea" id="btnCancelar">Cancelar</button><button class="btn btn-primario" id="btnConfirmar">Confirmar</button></div></div>';
+    hoja.setAttribute('role', 'dialog');
+    hoja.setAttribute('aria-modal', 'true');
+    hoja.innerHTML =
+      '<div class="m-hoja-panel">' +
+        '<div class="m-hoja-asa" aria-hidden="true"></div>' +
+        '<div class="m-hoja-cab">' +
+          '<div style="min-width:0">' +
+            '<div class="m-hoja-meta">' +
+              '<span class="m-codigo">' + esc(p.codigo) + '</span>' +
+              (p.orden != null ? '<span class="m-parada-tag">Parada #' + esc(p.orden) + '</span>' : '') +
+            '</div>' +
+            '<h2>' + esc(p.cliente) + '</h2>' +
+            '<p class="m-hoja-dir">' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
+              '<span>' + esc(p.direccion) + '</span>' +
+            '</p>' +
+          '</div>' +
+          '<button type="button" class="m-hoja-cerrar" id="btnCerrarHoja" aria-label="Cerrar">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+          '</button>' +
+        '</div>' +
+
+        '<div class="m-hoja-cuerpo">' +
+          '<div class="m-campo" style="margin-top:0">' +
+            '<div class="m-sec-cab"><span class="m-sec-tit">Resultado de la entrega</span></div>' +
+            '<div class="m-res-grid">' +
+              '<label class="m-res-op act-ok" data-op="Entregada">' +
+                '<input type="radio" name="res" value="Entregada" checked>' +
+                '<span class="m-res-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' +
+                '<span class="m-res-txt"><strong>Entregada</strong><small>Foto o firma</small></span>' +
+              '</label>' +
+              '<label class="m-res-op" data-op="Fallida">' +
+                '<input type="radio" name="res" value="Fallida">' +
+                '<span class="m-res-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg></span>' +
+                '<span class="m-res-txt"><strong>No se pudo entregar</strong><small>Registrar motivo</small></span>' +
+              '</label>' +
+            '</div>' +
+          '</div>' +
+
+          '<div id="bloqueOk">' +
+            '<div class="m-evidencia-bar" id="barEvidencia">' +
+              '<span id="txtEvidencia">Adjunta una fotografía o recoge la firma del cliente</span>' +
+              '<span class="m-badge" id="badgeEvidencia">Pendiente</span>' +
+            '</div>' +
+
+            '<div class="m-campo">' +
+              '<div class="m-sec-cab">' +
+                '<span class="m-sec-tit">Fotografía de la entrega</span>' +
+                '<span class="m-badge">Opcional si hay firma</span>' +
+              '</div>' +
+              '<input type="file" accept="image/*" capture="environment" id="inFoto" class="m-foto-input">' +
+              '<button type="button" class="m-foto-zona" id="btnElegirFoto">' +
+                '<span class="m-foto-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>' +
+                '<span><strong>Tomar o subir fotografía</strong><small>Cámara o galería · se optimiza automáticamente</small></span>' +
+              '</button>' +
+              '<div class="m-prev-card" id="prevFotoCard" hidden>' +
+                '<img id="prevFoto" class="m-prev" alt="Vista previa de la entrega">' +
+                '<div class="m-prev-pie">' +
+                  '<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Fotografía lista</span>' +
+                  '<div class="m-prev-acciones">' +
+                    '<button type="button" class="btn btn-linea btn-peq" id="btnCambiarFoto">Cambiar</button>' +
+                    '<button type="button" class="btn btn-linea btn-peq" id="btnQuitarFoto">Quitar</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="m-campo">' +
+              '<div class="m-sec-cab">' +
+                '<span class="m-sec-tit">Firma del cliente <span class="suave" style="font-weight:500">(opcional si hay foto)</span></span>' +
+                '<button type="button" class="m-btn-limpiar" id="btnBorrarFirma" disabled>' +
+                  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>' +
+                  'Borrar firma' +
+                '</button>' +
+              '</div>' +
+              '<div class="m-firma-wrap" id="firmaWrap">' +
+                '<canvas id="cvFirma" class="m-firma" width="600" height="300"></canvas>' +
+                '<div class="m-firma-linea" aria-hidden="true"></div>' +
+                '<div class="m-firma-guia" aria-hidden="true">' +
+                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
+                  '<span>Firme aquí dentro</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="m-campo">' +
+            '<div class="m-sec-cab">' +
+              '<span class="m-sec-tit">Observación</span>' +
+              '<span id="obligatorio" class="m-badge">Opcional</span>' +
+            '</div>' +
+            '<div class="m-chips" id="motivosRapidos" hidden>' +
+              motivosRapidos.map(function (m) { return '<button type="button" class="m-chip" data-motivo="' + esc(m) + '">' + esc(m) + '</button>'; }).join('') +
+            '</div>' +
+            '<textarea id="inObs" rows="2" maxlength="500" placeholder="Ej. Entregado en recepción o comentarios adicionales..."></textarea>' +
+            '<div class="m-obs-meta"><span id="obsAyuda">Máximo 500 caracteres</span><span id="obsCuenta">0 / 500</span></div>' +
+          '</div>' +
+
+          '<div id="errEntrega" class="m-err" hidden>' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>' +
+            '<span id="errEntregaTxt"></span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="m-hoja-pie">' +
+          '<button type="button" class="btn btn-linea" id="btnCancelar">Cancelar</button>' +
+          '<button type="button" class="btn btn-primario" id="btnConfirmar">Confirmar entrega</button>' +
+        '</div>' +
+      '</div>';
     document.body.appendChild(hoja);
 
-    var rad = hoja.querySelectorAll('input[name="res"]'), bloque = $('#bloqueOk', hoja), obl = $('#obligatorio', hoja);
+    var rad = hoja.querySelectorAll('input[name="res"]'),
+        bloque = $('#bloqueOk', hoja),
+        obl = $('#obligatorio', hoja),
+        motivosBox = $('#motivosRapidos', hoja),
+        inObs = $('#inObs', hoja),
+        obsCuenta = $('#obsCuenta', hoja),
+        btnConfirmar = $('#btnConfirmar', hoja),
+        errBox = $('#errEntrega', hoja),
+        errTxt = $('#errEntregaTxt', hoja);
+
+    function mostrarError(msg) {
+      if (!msg) { errBox.hidden = true; return; }
+      errTxt.textContent = msg;
+      errBox.hidden = false;
+    }
+
+    function actualizarEvidencia() {
+      var bar = $('#barEvidencia', hoja), badge = $('#badgeEvidencia', hoja), txt = $('#txtEvidencia', hoja);
+      var listo = !!(estado.foto || estado.firma);
+      bar.classList.toggle('lista', listo);
+      badge.className = 'm-badge' + (listo ? ' ok' : '');
+      badge.textContent = listo ? 'Listo' : 'Pendiente';
+      if (estado.foto && estado.firma) txt.textContent = 'Fotografía y firma registradas';
+      else if (estado.foto) txt.textContent = 'Fotografía registrada';
+      else if (estado.firma) txt.textContent = 'Firma del cliente registrada';
+      else txt.textContent = 'Adjunta una fotografía o recoge la firma del cliente';
+    }
+
     function modo() {
       var f = hoja.querySelector('input[name="res"]:checked').value === 'Fallida';
-      bloque.hidden = f; obl.textContent = f ? '(obligatoria: indique el motivo)' : '';
+      bloque.hidden = f;
+      motivosBox.hidden = !f;
+      obl.textContent = f ? 'Obligatoria' : 'Opcional';
+      obl.className = 'm-badge' + (f ? ' req' : '');
+      inObs.placeholder = f ? 'Indique el motivo por el que no se pudo entregar...' : 'Ej. Entregado en recepción o comentarios adicionales...';
+      btnConfirmar.textContent = f ? 'Registrar incidencia' : 'Confirmar entrega';
+      btnConfirmar.className = 'btn ' + (f ? 'btn-peligro' : 'btn-primario');
+      hoja.querySelector('[data-op="Entregada"]').classList.toggle('act-ok', !f);
+      hoja.querySelector('[data-op="Fallida"]').classList.toggle('act-fallo', f);
+      mostrarError('');
     }
-    rad.forEach(function (r) { r.addEventListener('change', modo); }); modo();
+    rad.forEach(function (r) { r.addEventListener('change', modo); });
+    modo();
+
+    // Motivos rápidos y contador de observación
+    motivosBox.querySelectorAll('.m-chip').forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        motivosBox.querySelectorAll('.m-chip').forEach(function (x) { x.classList.remove('activo'); });
+        ch.classList.add('activo');
+        inObs.value = ch.dataset.motivo;
+        obsCuenta.textContent = inObs.value.length + ' / 500';
+        mostrarError('');
+      });
+    });
+    inObs.addEventListener('input', function () {
+      obsCuenta.textContent = inObs.value.length + ' / 500';
+      motivosBox.querySelectorAll('.m-chip').forEach(function (x) {
+        x.classList.toggle('activo', x.dataset.motivo === inObs.value.trim());
+      });
+    });
 
     // Fotografía: se reduce a 1280 px y JPEG para ahorrar datos
-    $('#inFoto', hoja).addEventListener('change', function (e) {
+    var inFoto = $('#inFoto', hoja), btnFoto = $('#btnElegirFoto', hoja), prevCard = $('#prevFotoCard', hoja), prevImg = $('#prevFoto', hoja);
+    function abrirSelectorFoto() { inFoto.click(); }
+    btnFoto.addEventListener('click', abrirSelectorFoto);
+    $('#btnCambiarFoto', hoja).addEventListener('click', abrirSelectorFoto);
+    $('#btnQuitarFoto', hoja).addEventListener('click', function () {
+      if (estado.fotoUrl) { URL.revokeObjectURL(estado.fotoUrl); estado.fotoUrl = null; }
+      estado.foto = null;
+      inFoto.value = '';
+      prevImg.removeAttribute('src');
+      prevCard.hidden = true;
+      btnFoto.hidden = false;
+      actualizarEvidencia();
+    });
+    inFoto.addEventListener('change', function (e) {
       var f = e.target.files[0]; if (!f) return;
+      mostrarError('');
       reducir(f, 1280, 0.8).then(function (blob) {
+        if (estado.fotoUrl) URL.revokeObjectURL(estado.fotoUrl);
         estado.foto = blob;
-        var im = $('#prevFoto', hoja); im.src = URL.createObjectURL(blob); im.hidden = false;
-      }).catch(function () { $('#errEntrega', hoja).textContent = 'No se pudo leer la imagen.'; $('#errEntrega', hoja).hidden = false; });
+        estado.fotoUrl = URL.createObjectURL(blob);
+        prevImg.src = estado.fotoUrl;
+        prevCard.hidden = false;
+        btnFoto.hidden = true;
+        actualizarEvidencia();
+      }).catch(function () { mostrarError('No se pudo leer la imagen.'); });
     });
 
     // Firma en canvas
-    var cv = $('#cvFirma', hoja), ctx = cv.getContext('2d'), dibujando = false;
-    ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#1E1B4B';
+    var cv = $('#cvFirma', hoja), ctx = cv.getContext('2d'), dibujando = false,
+        firmaWrap = $('#firmaWrap', hoja), btnBorrarFirma = $('#btnBorrarFirma', hoja);
+    ctx.lineWidth = 3.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1E1B4B';
     function punto(ev) {
       var r = cv.getBoundingClientRect(), t = ev.touches ? ev.touches[0] : ev;
       return [(t.clientX - r.left) * cv.width / r.width, (t.clientY - r.top) * cv.height / r.height];
     }
-    function ini(ev) { dibujando = true; var p = punto(ev); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ev.preventDefault(); }
-    function mov(ev) { if (!dibujando) return; var p = punto(ev); ctx.lineTo(p[0], p[1]); ctx.stroke(); estado.firma = true; ev.preventDefault(); }
-    function fin() { dibujando = false; }
-    cv.addEventListener('pointerdown', ini); cv.addEventListener('pointermove', mov);
-    cv.addEventListener('pointerup', fin); cv.addEventListener('pointerleave', fin);
-    $('#btnBorrarFirma', hoja).addEventListener('click', function () { ctx.clearRect(0, 0, cv.width, cv.height); estado.firma = false; });
+    function ini(ev) {
+      dibujando = true;
+      firmaWrap.classList.add('dibujando');
+      if (cv.setPointerCapture && ev.pointerId != null) { try { cv.setPointerCapture(ev.pointerId); } catch (_) {} }
+      var p = punto(ev);
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + 0.01, p[1] + 0.01); ctx.stroke();
+      estado.firma = true;
+      firmaWrap.classList.add('firmada');
+      btnBorrarFirma.disabled = false;
+      actualizarEvidencia();
+      mostrarError('');
+      ev.preventDefault();
+    }
+    function mov(ev) {
+      if (!dibujando) return;
+      var p = punto(ev);
+      ctx.lineTo(p[0], p[1]); ctx.stroke();
+      ev.preventDefault();
+    }
+    function fin() {
+      dibujando = false;
+      firmaWrap.classList.remove('dibujando');
+    }
+    cv.addEventListener('pointerdown', ini);
+    cv.addEventListener('pointermove', mov);
+    cv.addEventListener('pointerup', fin);
+    cv.addEventListener('pointercancel', fin);
+    cv.addEventListener('pointerleave', fin);
+    btnBorrarFirma.addEventListener('click', function () {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      estado.firma = false;
+      firmaWrap.classList.remove('firmada');
+      btnBorrarFirma.disabled = true;
+      actualizarEvidencia();
+    });
 
-    $('#btnCancelar', hoja).addEventListener('click', function () { hoja.remove(); });
-    $('#btnConfirmar', hoja).addEventListener('click', function () {
-      var res = hoja.querySelector('input[name="res"]:checked').value, obs = $('#inObs', hoja).value.trim(), err = $('#errEntrega', hoja);
-      err.hidden = true;
-      if (res === 'Entregada' && !estado.foto && !estado.firma) { err.textContent = 'Tome una fotografía o recoja la firma del cliente.'; err.hidden = false; return; }
-      if (res === 'Fallida' && !obs) { err.textContent = 'Indique el motivo de la entrega fallida.'; err.hidden = false; return; }
-      $('#btnConfirmar', hoja).disabled = true;
+    function cerrarHoja() {
+      document.removeEventListener('keydown', onEsc);
+      if (estado.fotoUrl) URL.revokeObjectURL(estado.fotoUrl);
+      hoja.remove();
+    }
+    function onEsc(ev) { if (ev.key === 'Escape') cerrarHoja(); }
+    document.addEventListener('keydown', onEsc);
+    $('#btnCerrarHoja', hoja).addEventListener('click', cerrarHoja);
+    $('#btnCancelar', hoja).addEventListener('click', cerrarHoja);
+    hoja.addEventListener('click', function (ev) { if (ev.target === hoja) cerrarHoja(); });
+
+    btnConfirmar.addEventListener('click', function () {
+      var res = hoja.querySelector('input[name="res"]:checked').value, obs = inObs.value.trim();
+      mostrarError('');
+      if (res === 'Entregada' && !estado.foto && !estado.firma) { mostrarError('Tome una fotografía o recoja la firma del cliente.'); return; }
+      if (res === 'Fallida' && !obs) { mostrarError('Indique el motivo de la entrega fallida.'); inObs.focus(); return; }
+      btnConfirmar.disabled = true;
+      btnConfirmar.textContent = 'Guardando…';
 
       var firmaP = (res === 'Entregada' && estado.firma) ? new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }) : Promise.resolve(null);
       Promise.all([firmaP, posicionActual()]).then(function (x) {
@@ -398,8 +613,12 @@
         };
         return obAdd(a);
       }).then(cargarLocal).then(function () {
-        hoja.remove(); render(); sincronizar(false);
-      }).catch(function () { err.textContent = 'No se pudo guardar en el dispositivo (¿almacenamiento lleno?).'; err.hidden = false; $('#btnConfirmar', hoja).disabled = false; });
+        cerrarHoja(); render(); sincronizar(false);
+      }).catch(function () {
+        btnConfirmar.disabled = false;
+        modo();
+        mostrarError('No se pudo guardar en el dispositivo (¿almacenamiento lleno?).');
+      });
     });
   }
 
