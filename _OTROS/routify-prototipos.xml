@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" modified="2026-08-27" agent="Mozilla/5.0" version="24.0" type="device">
+  <diagram id="routify-wireframes" name="Routify Prototipos">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="2400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- ===== PÁGINA 1: LOGIN/AUTENTICACIÓN ===== -->
+        
+        <!-- Login Screen Title -->
+        <mxCell id="login-title" value="&lt;b&gt;1. PANTALLA DE LOGIN&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=18;fontColor=#CC0000;" parent="1" vertex="1">
+          <mxGeometry x="20" y="20" width="400" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Login Container -->
+        <mxCell id="login-container" value="" style="rounded=1;strokeColor=#333333;strokeWidth=2;fillColor=#FFFFFF;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="80" width="350" height="420" as="geometry" />
+        </mxCell>
+        
+        <!-- Routify Logo -->
+        <mxCell id="login-logo" value="🚚 ROUTIFY" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontColor=#CC0000;fontStyle=bold;" parent="1" vertex="1">
+          <mxGeometry x="40" y="100" width="350" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Login Title -->
+        <mxCell id="login-text" value="&lt;b&gt;Ingresa a tu cuenta&lt;/b&gt;" style="text;html=1;align=center;fontSize=14;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="40" y="160" width="350" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Email Input -->
+        <mxCell id="login-email-label" value="Email o Usuario" style="text;html=1;fontSize=12;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="60" y="200" width="310" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="login-email-input" value="" style="rounded=0;strokeColor=#CCCCCC;strokeWidth=1;fillColor=#F9F9F9;" parent="1" vertex="1">
+          <mxGeometry x="60" y="220" width="310" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- Password Input -->
+        <mxCell id="login-pwd-label" value="Contraseña" style="text;html=1;fontSize=12;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="60" y="270" width="310" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="login-pwd-input" value="" style="rounded=0;strokeColor=#CCCCCC;strokeWidth=1;fillColor=#F9F9F9;" parent="1" vertex="1">
+          <mxGeometry x="60" y="290" width="310" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- Remember Me -->
+        <mxCell id="login-remember" value="☑ Recuerda mi sesión" style="text;html=1;fontSize=11;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="60" y="335" width="310" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Login Button -->
+        <mxCell id="login-btn" value="Iniciar Sesión" style="rounded=1;strokeColor=#CC0000;strokeWidth=2;fillColor=#CC0000;fontColor=#FFFFFF;fontStyle=bold;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="60" y="365" width="310" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Footer -->
+        <mxCell id="login-footer" value="¿Olvidaste tu contraseña? | Contactar soporte" style="text;html=1;fontSize=10;fontColor=#999999;align=center;" parent="1" vertex="1">
+          <mxGeometry x="40" y="520" width="350" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== PÁGINA 2: PANEL DE ADMINISTRACIÓN ===== -->
+        
+        <!-- Admin Panel Title -->
+        <mxCell id="admin-title" value="&lt;b&gt;2. PANEL DE ADMINISTRACIÓN (DISPATCH DASHBOARD)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=18;fontColor=#CC0000;" parent="1" vertex="1">
+          <mxGeometry x="420" y="20" width="600" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Header -->
+        <mxCell id="admin-header" value="" style="fillColor=#CC0000;strokeColor=#990000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="420" y="80" width="700" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="admin-header-text" value="ROUTIFY | Panel de Administración  👤 Admin | 🔔 2 Alertas | ⚙️ Perfil | Salir" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;fontStyle=bold;" parent="1" vertex="1">
+          <mxGeometry x="430" y="90" width="680" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Sidebar -->
+        <mxCell id="admin-sidebar" value="" style="fillColor=#F0F0F0;strokeColor=#CCCCCC;strokeWidth=1;" parent="1" vertex="1">
+          <mxGeometry x="420" y="140" width="140" height="400" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="admin-menu" value="📊 Dashboard&#xa;&#xa;📦 Pedidos&#xa;&#xa;🗺️ Rutas&#xa;&#xa;👥 Repartidores&#xa;&#xa;📍 Entregas&#xa;&#xa;📈 Reportes&#xa;&#xa;⚙️ Configuración" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontColor=#333333;padding=10;" parent="1" vertex="1">
+          <mxGeometry x="430" y="150" width="120" height="380" as="geometry" />
+        </mxCell>
+        
+        <!-- Main Content Area -->
+        <mxCell id="admin-main" value="" style="strokeColor=#CCCCCC;strokeWidth=1;fillColor=#FFFFFF;" parent="1" vertex="1">
+          <mxGeometry x="570" y="140" width="550" height="400" as="geometry" />
+        </mxCell>
+        
+        <!-- KPI Cards -->
+        <mxCell id="admin-kpi1" value="📦 Pedidos Hoy&#xa;142" style="rounded=1;strokeColor=#4CAF50;strokeWidth=1;fillColor=#E8F5E9;fontSize=12;fontStyle=bold;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="580" y="155" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="admin-kpi2" value="✅ Entregados&#xa;118" style="rounded=1;strokeColor=#2196F3;strokeWidth=1;fillColor=#E3F2FD;fontSize=12;fontStyle=bold;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="700" y="155" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="admin-kpi3" value="⏳ En Ruta&#xa;24" style="rounded=1;strokeColor=#FF9800;strokeWidth=1;fillColor=#FFF3E0;fontSize=12;fontStyle=bold;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="820" y="155" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="admin-kpi4" value="⚠️ Problemas&#xa;5" style="rounded=1;strokeColor=#F44336;strokeWidth=1;fillColor=#FFEBEE;fontSize=12;fontStyle=bold;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="940" y="155" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Map Area -->
+        <mxCell id="admin-map-label" value="Mapa Interactivo en Vivo" style="text;html=1;fontSize=12;fontStyle=bold;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="580" y="240" width="470" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="admin-map" value="🗺️ [Mapa OSM/OSRM con ubicación de repartidores en tiempo real]" style="rounded=1;strokeColor=#CCCCCC;strokeWidth=1;fillColor=#F5F5F5;fontSize=11;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="580" y="260" width="470" height="150" as="geometry" />
+        </thinking>
+
+        <!-- Routes Table -->
+        <mxCell id="admin-table-label" value="Rutas Activas (Últimas 5)" style="text;html=1;fontSize=12;fontStyle=bold;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="580" y="420" width="470" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="admin-table" value="ID | Repartidor | Entregas | ETA | Estado | Acciones&#xa;001 | Carlos M. | 8/12 | 14:35 | En Ruta | 🔍 👁️&#xa;002 | Sofia P. | 10/10 | Completada | ✅ 👁️&#xa;003 | Juan L. | 5/9 | 15:20 | En Ruta | 🔍 👁️" style="text;html=1;fontSize=9;fontColor=#333333;align=left;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="580" y="440" width="470" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== PÁGINA 3: WEB APP REPARTIDOR (PWA) ===== -->
+        
+        <!-- Mobile Prototype Title -->
+        <mxCell id="mobile-title" value="&lt;b&gt;3. WEB APP MÓVIL REPARTIDOR (PWA)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=18;fontColor=#CC0000;" parent="1" vertex="1">
+          <mxGeometry x="1150" y="20" width="600" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Mobile Container -->
+        <mxCell id="mobile-container" value="" style="rounded=8;strokeColor=#333333;strokeWidth=3;fillColor=#FFFFFF;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="80" width="280" height="520" as="geometry" />
+        </mxCell>
+        
+        <!-- Mobile Status Bar -->
+        <mxCell id="mobile-status" value="9:41  📶 Señal 4G  🔋 92%" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontColor=#333333;fillColor=#F0F0F0;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="80" width="280" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Mobile Header -->
+        <mxCell id="mobile-header" value="Mis Entregas" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=bold;fontColor=#FFFFFF;fillColor=#CC0000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="100" width="280" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- Delivery Items List -->
+        <mxCell id="mobile-item1" value="📌 #001 Calle Primavera 123&#xa;Cliente: Juan P.&#xa;7.2 km | Est: 14:15" style="rounded=1;strokeColor=#4CAF50;strokeWidth=1;fillColor=#E8F5E9;fontSize=9;align=left;padding=8;" parent="1" vertex="1">
+          <mxGeometry x="1190" y="145" width="260" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="mobile-item2" value="📌 #002 Av. Central 456&#xa;Cliente: María L.&#xa;5.8 km | Est: 14:35" style="rounded=1;strokeColor=#2196F3;strokeWidth=1;fillColor=#E3F2FD;fontSize=9;align=left;padding=8;" parent="1" vertex="1">
+          <mxGeometry x="1190" y="215" width="260" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="mobile-item3" value="📌 #003 Plaza Mayor 789&#xa;Cliente: Roberto G.&#xa;3.1 km | Est: 14:50" style="rounded=1;strokeColor=#FF9800;strokeWidth=1;fillColor=#FFF3E0;fontSize=9;align=left;padding=8;" parent="1" vertex="1">
+          <mxGeometry x="1190" y="285" width="260" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Action Buttons -->
+        <mxCell id="mobile-btn-nav" value="📍 Navegar" style="rounded=1;strokeColor=#2196F3;strokeWidth=1;fillColor=#2196F3;fontColor=#FFFFFF;fontSize=10;fontStyle=bold;" parent="1" vertex="1">
+          <mxGeometry x="1190" y="360" width="125" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="mobile-btn-gps" value="🧭 GPS" style="rounded=1;strokeColor=#4CAF50;strokeWidth=1;fillColor=#4CAF50;fontColor=#FFFFFF;fontSize=10;fontStyle=bold;" parent="1" vertex="1">
+          <mxGeometry x="1325" y="360" width="125" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- Delivery Proof -->
+        <mxCell id="mobile-proof-title" value="Prueba de Entrega" style="text;html=1;fontSize=11;fontStyle=bold;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="1190" y="405" width="260" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="mobile-proof-area" value="📷 Foto/Firma&#xa;✍️ Firma Digital" style="rounded=1;strokeColor=#CCCCCC;strokeWidth=1;fillColor=#F9F9F9;fontSize=9;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="1190" y="425" width="260" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Mobile Footer -->
+        <mxCell id="mobile-footer" value="🔄 Sincronizar | 📡 Offline Mode" style="text;html=1;fontSize=8;align=center;fontColor=#999999;fillColor=#F0F0F0;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="485" width="280" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Mobile Bottom Navigation -->
+        <mxCell id="mobile-nav" value="📱 Rutas | 📊 Historial | ⚙️ Configuración" style="text;html=1;fontSize=9;align=center;verticalAlign=middle;fontColor=#CC0000;fillColor=#F0F0F0;fontStyle=bold;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="515" width="280" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== PÁGINA 4: TRACKING CLIENTE ===== -->
+        
+        <!-- Tracking Title -->
+        <mxCell id="tracking-title" value="&lt;b&gt;4. TRACKING CLIENTE FINAL&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=18;fontColor=#CC0000;" parent="1" vertex="1">
+          <mxGeometry x="20" y="600" width="400" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Tracking Container -->
+        <mxCell id="tracking-container" value="" style="rounded=1;strokeColor=#2196F3;strokeWidth=2;fillColor=#FFFFFF;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="660" width="350" height="380" as="geometry" />
+        </mxCell>
+        
+        <!-- Tracking Header -->
+        <mxCell id="tracking-header" value="Tu Pedido en Camino" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=bold;fontColor=#FFFFFF;fillColor=#2196F3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="660" width="350" height="40" as="geometry" />
+        </thinking>
+
+        <!-- Order Number -->
+        <mxCell id="tracking-order" value="Pedido #001-2026-08-27" style="text;html=1;align=center;fontSize=13;fontStyle=bold;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="50" y="710" width="330" height="25" as="geometry" />
+        </mxCell>
+        
+        <!-- Status Timeline -->
+        <mxCell id="tracking-step1" value="✅ Pedido Confirmado&#xa;11:30 AM" style="text;html=1;fontSize=10;fontColor=#4CAF50;fontStyle=bold;align=left;padding=8;" parent="1" vertex="1">
+          <mxGeometry x="60" y="750" width="310" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="tracking-step2" value="✅ En Preparación&#xa;12:00 PM" style="text;html=1;fontSize=10;fontColor=#4CAF50;fontStyle=bold;align=left;padding=8;" parent="1" vertex="1">
+          <mxGeometry x="60" y="795" width="310" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="tracking-step3" value="🚚 En Ruta con Repartidor&#xa;13:15 PM - Llega aprox 14:30" style="rounded=1;strokeColor=#2196F3;strokeWidth=2;fillColor=#E3F2FD;fontSize=10;fontStyle=bold;align=left;padding=8;" parent="1" vertex="1">
+          <mxGeometry x="60" y="840" width="310" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="tracking-step4" value="⏳ Entregado" style="text;html=1;fontSize=10;fontColor=#CCCCCC;align=left;padding=8;" parent="1" vertex="1">
+          <mxGeometry x="60" y="890" width="310" height="25" as="geometry" />
+        </mxCell>
+        
+        <!-- Map Button -->
+        <mxCell id="tracking-map-btn" value="🗺️ Ver Ubicación en Vivo" style="rounded=1;strokeColor=#2196F3;strokeWidth=2;fillColor=#2196F3;fontColor=#FFFFFF;fontStyle=bold;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="60" y="925" width="310" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- Contact Button -->
+        <mxCell id="tracking-contact" value="📞 Contactar Repartidor" style="rounded=1;strokeColor=#4CAF50;strokeWidth=1;fillColor=#4CAF50;fontColor=#FFFFFF;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="60" y="965" width="310" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- Estimated Time -->
+        <mxCell id="tracking-eta" value="⏱️ Hora Estimada de Llegada: 14:30" style="text;html=1;align=center;fontSize=11;fontColor=#CC0000;fontStyle=bold;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1010" width="330" height="20" as="geometry" />
+        </thinking>
+
+        <!-- ===== PÁGINA 5: PANEL OPERADOR/CAJERO ===== -->
+        
+        <!-- Operator Panel Title -->
+        <mxCell id="operator-title" value="&lt;b&gt;5. MÓDULO DE DESPACHO (OPERADOR/CAJERO)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=18;fontColor=#CC0000;" parent="1" vertex="1">
+          <mxGeometry x="420" y="600" width="700" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Operator Container -->
+        <mxCell id="operator-container" value="" style="rounded=1;strokeColor=#FF9800;strokeWidth=2;fillColor=#FFFFFF;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="420" y="660" width="700" height="380" as="geometry" />
+        </mxCell>
+        
+        <!-- Operator Header -->
+        <mxCell id="operator-header" value="Registro Rápido de Pedidos" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=bold;fontColor=#FFFFFF;fillColor=#FF9800;" parent="1" vertex="1">
+          <mxGeometry x="420" y="660" width="700" height="40" as="geometry" />
+        </thinking>
+
+        <!-- Quick Entry Form -->
+        <mxCell id="operator-form" value="👤 Cliente: [     ]     📱 Teléfono: [               ]&#xa;&#xa;📍 Dirección: [                                          ]&#xa;&#xa;📦 Productos: [                                        ]&#xa;&#xa;👨 Repartidor Disponible: [Carlos M. ▼]&#xa;&#xa;💰 Monto: $ [      ] | ⏰ Prioridad: Normal ▼" style="text;html=1;fontSize=10;align=left;padding=15;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="430" y="710" width="680" height="180" as="geometry" />
+        </mxCell>
+        
+        <!-- Action Buttons -->
+        <mxCell id="operator-btn-assign" value="✓ Asignar Pedido" style="rounded=1;strokeColor=#4CAF50;strokeWidth=2;fillColor=#4CAF50;fontColor=#FFFFFF;fontStyle=bold;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="430" y="900" width="160" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="operator-btn-cancel" value="✕ Cancelar" style="rounded=1;strokeColor=#F44336;strokeWidth=2;fillColor=#F44336;fontColor=#FFFFFF;fontStyle=bold;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="600" y="900" width="160" height="35" as="geometry" />
+        </thinking>
+
+        <mxCell id="operator-btn-print" value="🖨️ Imprimir" style="rounded=1;strokeColor=#2196F3;strokeWidth=1;fillColor=#2196F3;fontColor=#FFFFFF;fontStyle=bold;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="770" y="900" width="160" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- Recent Orders -->
+        <mxCell id="operator-recent-title" value="Últimos Pedidos Asignados (Últimas 3)" style="text;html=1;fontSize=11;fontStyle=bold;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="430" y="945" width="680" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="operator-recent-list" value="👤 Juan P. | 📍 Calle Primavera 123 | Estado: En Ruta ✓&#xa;👤 María L. | 📍 Av. Central 456 | Estado: Entregado ✓&#xa;👤 Roberto G. | 📍 Plaza Mayor 789 | Estado: En Preparación ⏳" style="text;html=1;fontSize=9;align=left;padding=10;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="430" y="965" width="680" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- ===== LEYENDA Y NOTAS ===== -->
+        
+        <mxCell id="legend-title" value="&lt;b&gt;LEYENDA DE ELEMENTOS Y ESPECIFICACIONES&lt;/b&gt;" style="text;html=1;align=left;fontSize=14;fontStyle=bold;fontColor=#CC0000;" parent="1" vertex="1">
+          <mxGeometry x="20" y="1080" width="1500" height="30" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-content" value="• RESPONSIVE DESIGN: Todas las pantallas se adaptan a Desktop, Tablet y Mobile (320px - 2560px)&#xa;• COLORES: Rojo Corporativo (#CC0000), Azul (#2196F3), Verde (#4CAF50), Naranja (#FF9800)&#xa;• TIPOGRAFÍA: Sans-serif (Roboto/Open Sans), Negrita para títulos, Regular para contenido&#xa;• ICONOGRAFÍA: Emojis para iconos rápidos, Font Awesome opcional para producción&#xa;• INTERACTIVIDAD: Formularios con validación, Mapas interactivos (OpenStreetMap/OSRM)&#xa;• ESTADO: Los componentes muestran estados activos, inactivos, carga, éxito y error&#xa;• OFFLINE: PWA con Service Workers e IndexedDB para funcionalidad sin conexión&#xa;• ACCESIBILIDAD: Contraste suficiente, textos legibles, navegación clara" style="text;html=1;fontSize=10;align=left;padding=10;fontColor=#333333;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="20" y="1120" width="1500" height="120" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
